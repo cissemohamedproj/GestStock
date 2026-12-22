@@ -1,0 +1,32 @@
+{
+  "name": "backend_gest-stock",
+  "version": "1.0.0",
+  "description": "Backend store management web application with Nodejs Typescript and PostgreSQL with Sequelize",
+  "homepage": "https://github.com/cissemohamedproj/GestStock#readme",
+  "bugs": {
+    "url": "https://github.com/cissemohamedproj/GestStock/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cissemohamedproj/GestStock.git"
+  },
+  "license": "ISC",
+  "author": "Mohamed Cisse",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "sequelize": "^6.37.8"
+  }
+}
