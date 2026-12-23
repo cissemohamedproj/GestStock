@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 import User from "../models/user.model.js";
 import {
@@ -10,6 +11,7 @@ import {
 import { ApiResponse } from "../types/global.type.js";
 import { generateToken } from "../services/jwt.service.js";
 import { AppError } from "../services/error.service.js";
+import RevokedToken from "../models/revoked-token.model.js";
 
 // Register User
 export const registerUser = async (
@@ -93,3 +95,41 @@ export const userLogin = async (
       accessToken: token,
     });
 };
+
+
+
+
+// Logout
+export const logoutUser = async (req: Request, res: Response) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    throw new AppError( "Authentication token missing", 401);
+  }
+
+  const token: string = authHeader.split(" ")[1];
+  
+  
+  
+  const decoded = jwt.decode(token) as jwt.JwtPayload | null;
+
+  if (!decoded || !decoded.exp) {
+    throw new AppError( "Invalid token");
+  }
+
+  const expiresAt = new Date(decoded.exp * 1000);
+
+  await RevokedToken.create({
+    token,
+    expiresAt,
+  });
+
+
+  res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
+};
+
+
+

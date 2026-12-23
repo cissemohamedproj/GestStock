@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { registerUser, userLogin } from "../controllers/auth.controller.js";
+import { logoutUser, registerUser, userLogin } from "../controllers/auth.controller.js";
+import { authenticateUser } from "../middlewares/auth.midleware.js";
 const router = Router();
 
 
@@ -9,6 +10,9 @@ router.post("/register", registerUser);
 
 // Login route
 router.post("/login",    userLogin);
+
+// Logout route
+router.post("/logout", authenticateUser, logoutUser);
 
 
 export default router;
