@@ -1,47 +1,57 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
-
 import { JwtPayload } from "../types/global.type.js";
-
-
+import { AppError } from "../services/error.service.js";
+import RevokedToken from "../models/revoked-token.model.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-if(!JWT_SECRET) {
-    throw new Error("JWT_SECRET is not defined in the environment variables.");
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not defined in the environment variables.");
 }
 
+export const authenticateUser = async(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+    
+  // Check if the Authorization header is present
+  const authenticateHeader = req.headers.authorization;
 
-export const authenticateUser = (req: Request, res: Response, next: NextFunction): void =>{
+  if (!authenticateHeader || !authenticateHeader.startsWith("Bearer ")) {
+    throw new AppError("Authorization header is missing or malformed.", 401);
+  }
 
+  const token = authenticateHeader.split(" ")[1];
 
-    // Check if the Authorization header is present
-    const authenticateHeader = req.headers.authorization;
+  if (!token) {
+    throw new AppError("Token is missing from the Authorization header.");
+  }
 
-    if(!authenticateHeader || !authenticateHeader.startsWith("Bearer ")){
-        res.status(401).json({message: "You are not authorized to access this resource."});
-        return;
+   const revokedToken = await RevokedToken.findOne({
+    where: { token },
+  });
+
+  if (revokedToken) {
+    throw new AppError( "Token has been revoked", 401);
+  }
+  try {
+    const decodedToken = jwt.verify(token, JWT_SECRET) as JwtPayload;
+
+    res.locals.user = decodedToken;
+
+    next();
+  } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      throw new AppError("Token has expired.", 401);
     }
 
-    try{
-
-        const token = authenticateHeader.split(" ")[1];
-
-        if(!token){
-            res.status(401).json({message: "You are not authorized to access this resource."});
-            return;
-        }
-
-        // Verify the token
-        const decodedToken = jwt.verify(token, JWT_SECRET) as JwtPayload;
-
-        // Attach the decoded token to the request object for further use
-        res.locals.user = decodedToken;
-
-        next();
-
-    }catch(error: string | any){
-        res.status(401).json({message: "You are not authorized to access this resource.", error});
+    if (error instanceof jwt.JsonWebTokenError) {
+      throw new AppError("Invalid authentication token.", 401);
     }
-}
+
+    throw error;
+  }
+};
