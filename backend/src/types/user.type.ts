@@ -5,6 +5,7 @@ export interface UserAttributes {
     firstName: string;
     lastName: string;
     phone: string;
+    role: "user" | "admin";
     email: string;
     password: string;
 }
@@ -12,6 +13,7 @@ export interface UserAttributes {
 
 export interface UserLoginAttributes{
     email: string;
+    role: "user" | "admin";
     password: string;
 }
 
@@ -21,6 +23,7 @@ export interface CreateUserDTO {
   firstName: string;
   lastName: string;
   phone: string;
+  role: "user" | "admin";
   email: string;
   password: string;
 }
@@ -30,6 +33,7 @@ export interface UserResponseDTO {
   firstName: string;
   lastName: string;
   phone: string;
+  role: "user" | "admin";
   email: string;
 }
 
@@ -38,6 +42,7 @@ export interface UserLoginDTO {
   id?: number;
   email: string;
   password: string;
+  role: "user" | "admin";
 }
 
 export interface UpdateUserDTO {
@@ -45,4 +50,5 @@ export interface UpdateUserDTO {
   lastName?: string;
   email?: string;
   password?: string;
+  role?: "user" | "admin";
 }

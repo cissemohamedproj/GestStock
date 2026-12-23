@@ -6,7 +6,7 @@ import { connectDatabase } from "./config/database.js";
 
 dotenv.config();
 
-const PORT = Number(process.env.PORT || 5000);
+const PORT = Number(process.env.PORT);
 
 const startServer = async (): Promise<void> => {
   try {

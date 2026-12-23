@@ -2,14 +2,16 @@
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
+import authRoutes from "./routes/auth.route.js";
+import { errorMiddleware } from "./middlewares/error.midleware.js";
+import { notFoundMiddleware } from "./middlewares/not-found-midleware.js";
 
 const app: Application = express();
 
 // Middlewares globaux
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 
 // Route de test
 app.get("/", (_req: Request, res: Response) => {
@@ -26,5 +28,15 @@ app.get("/health", (_req: Request, res: Response) => {
     status: "healthy",
   });
 });
+
+
+
+// Routes
+
+app.use("/api/auth", authRoutes )
+app.use(notFoundMiddleware)
+app.use(errorMiddleware)
+
+
 
 export default app;

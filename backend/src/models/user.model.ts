@@ -1,12 +1,14 @@
 import { DataTypes, Model } from "sequelize";
 import { UserAttributes } from "../types/user.type.js";
 import sequelize from "../config/database.js";
+import { AppError } from "../services/error.service.js";
 
 class User extends Model<UserAttributes> {
   declare id: number;
   declare firstName: string;
   declare lastName: string;
   declare phone: string;
+  declare role: "user" | "admin";
   declare email: string;
   declare password: string;
 }
@@ -23,18 +25,24 @@ User.init(
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
-        notEmpty: true,
-        notNull: true,
-        msg: "First name is required",
+        notEmpty: {
+          msg: "First name is required",
+        },
+        notNull: {
+          msg: "First name is required",
+        },
       },
     },
     lastName: {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
-        notEmpty: true,
-        notNull: true,
-        msg: "Last name is required",
+        notEmpty: {
+          msg: "Last name is required",
+        },
+        notNull: {
+          msg: "Last name is required",
+        },
       },
     },
     phone: {
@@ -43,8 +51,19 @@ User.init(
       defaultValue: null,
       validate: {
         is: {
-          args: /^\+?[1-9]\d{1,14}$/,
-          msg: "Phone number must be in E.164 format",
+          args: /^\d{1,15}$/,
+          msg: "Phone number must be in between 1 and 15 digits.",
+        },
+      },
+    },
+    role: {
+      type: DataTypes.ENUM("user", "admin"),
+      allowNull: false,
+      defaultValue: "user",
+      validate: {
+        isIn: {
+          args: [["user", "admin"]],
+          msg: "Invalid role.",
         },
       },
     },
@@ -53,10 +72,15 @@ User.init(
       allowNull: false,
       unique: true,
       validate: {
-        notEmpty: true,
-        notNull: true,
-        isEmail: true,
-        msg: "Email must be valid",
+        notEmpty: {
+          msg: "Email is required",
+        },
+        notNull: {
+          msg: "Email is required",
+        },
+        isEmail: {
+          msg: "Email must be valid",
+        },
         is: {
           args: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
           msg: "Email must be valid",
@@ -69,14 +93,14 @@ User.init(
       validate: {
         notEmpty: true,
         notNull: true,
-        len: {
-          args: [6, 100],
-          msg: "Password must be at least 6 characters long",
-        },
-        is: {
-          args: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{6,}$/,
-          msg: "Password must contain at least one letter and one number",
-        },
+        
+         isStrongPassword(value: string) {
+      if (!/[a-zA-Z]/.test(value) || !/[0-9]/.test(value)) {
+        throw new AppError(
+          "Password must contain at least one letter and one number"
+        );
+      }
+    },
       },
     },
   },
