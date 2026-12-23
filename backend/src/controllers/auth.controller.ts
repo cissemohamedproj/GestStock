@@ -130,3 +130,6 @@ export const logoutUser = async (req: Request, res: Response) => {
     message: "Logout successful",
   });
 };
+
+
+

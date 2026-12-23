@@ -49,7 +49,7 @@ export const authenticateUser = async(
     }
 
     if (error instanceof jwt.JsonWebTokenError) {
-      throw new AppError("Invalid authentication token.", 401);
+      throw new AppError("Invalid authentication.", 401);
     }
 
     throw error;
