@@ -6,6 +6,10 @@ import bodyParser from "body-parser";
 
 import authRoutes from "./routes/auth.route.js";
 import userRoutes from "./routes/user.route.js";
+import categoryRoute from "./routes/category.route.js"
+
+
+
 import { errorMiddleware } from "./middlewares/error.midleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found-midleware.js";
 
@@ -38,6 +42,7 @@ app.get("/health", (_req: Request, res: Response) => {
 
 app.use("/api/auth", authRoutes )
 app.use("/api/users", userRoutes)
+app.use("/api/categories", categoryRoute)
 
 
 
