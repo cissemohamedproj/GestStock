@@ -1,4 +1,4 @@
-# Project Name
+# Backend on any Nodejs Typescript PostrgreSQL Sequelize
 
 A brief and clear description of what this project does, its purpose, and the problem it solves.
 
