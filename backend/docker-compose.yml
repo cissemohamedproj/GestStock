@@ -1,0 +1,33 @@
+# create docker image with PosgresSQL database and pgAdmin for database management
+# create and configure a docker-compose.yml file to run both services together
+# and store images in a local directory for easy access and management
+# we will use the official PostgreSQL and pgAdmin images from Docker Hub and sequelize them in a docker-compose.yml file.
+
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres_geststock
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: geststock_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Original2000
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - geststock_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d geststock_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  geststock_data:
+    driver: local
