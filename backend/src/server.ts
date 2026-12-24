@@ -1,9 +1,8 @@
-
 import dotenv from "dotenv";
 
 import app from "./app.js";
 import { connectDatabase } from "./config/database.js";
-
+import "./association/association.js"
 dotenv.config();
 
 const PORT = Number(process.env.PORT);
