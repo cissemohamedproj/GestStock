@@ -20,7 +20,7 @@ Category.init(
       unique: true,
     },
     name: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(50),
       allowNull: false,
        unique: true,
       validate: {
@@ -35,7 +35,7 @@ Category.init(
     },
 
     description: {
-      type: DataTypes.STRING,
+      type: DataTypes.TEXT,
       set(value: string) {
         return this.setDataValue("description", toLowerCase(value));
       },

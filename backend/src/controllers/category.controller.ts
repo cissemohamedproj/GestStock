@@ -8,6 +8,7 @@ import {
 import Category from "../models/category.model.js";
 import { AppError } from "../services/error.service.js";
 import { Op } from "sequelize";
+import Product from "../models/product.model.js";
 
 // Create Category
 export const createCategory = async (
@@ -19,7 +20,7 @@ export const createCategory = async (
   });
 
   if (existingCategory) {
-    throw new AppError("A Category with the same name alredy exist", 400);
+    throw new AppError("A Category with the same name already exist", 400);
   }
 
   const category = await Category.create(req.body);
@@ -108,7 +109,46 @@ export const getCategory = async (
 
   res.status(200).json({
     success: true,
-    message: "Category found successfuly",
+    message: "Category fetched successfuly",
+    data: response,
+  });
+};
+
+// Get Category with all his Products
+
+export const getCategoriesWithProducts = async (
+  req: Request,
+  res: Response<ApiResponse<CategoryResponseDTO[]>>,
+): Promise<void> => {
+  const response = await Category.findAll({
+    include: [{ model: Product, as: "products" }],
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Categories fetched successfuly",
+    data: response,
+  });
+};
+
+// Get Category with all his products
+export const getCategoryWithProducts = async (
+  req: Request<{ id: string }>,
+  res: Response<ApiResponse<CategoryResponseDTO>>,
+): Promise<void> => {
+  const id: number = Number(req.params.id);
+
+  const response = await Category.findByPk(id, {
+    include: [{ model: Product, as: "products" }],
+  });
+
+  if (!response) {
+    throw new AppError("Category not found", 404);
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "Category fetched successfuly",
     data: response,
   });
 };
