@@ -14,9 +14,9 @@ export const createSupplier = async (
   res: Response<ApiResponse<SupplierResponseDTO>>,
 ): Promise<void> => {
   // Supplier existing verification
-  const name: string = req.body.name.trim().toLowerCase();
-  const phone: string = req.body.phone.trim();
-  const address: string = req.body.address.trim().toLowerCase();
+  const name: string = req.body?.name.trim().toLowerCase();
+  const phone: string = req.body?.phone.trim();
+  const address: string = req.body?.address.trim().toLowerCase();
   const existingSupplier = await Supplier.findOne({
     where: { name, phone, address },
   });
@@ -34,13 +34,11 @@ export const createSupplier = async (
     address: createdSup.address,
   };
 
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "Supplier created successfuly",
-      data: response,
-    });
+  res.status(200).json({
+    success: true,
+    message: "Supplier created successfuly",
+    data: response,
+  });
 };
 
 // Update Supplier
@@ -80,13 +78,11 @@ export const updateSupplier = async (
     address: createdSup.address,
   };
 
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "Supplier created successfuly",
-      data: response,
-    });
+  res.status(200).json({
+    success: true,
+    message: "Supplier created successfuly",
+    data: response,
+  });
 };
 
 // Get Suppliers
@@ -96,13 +92,11 @@ export const getSuppliers = async (
 ): Promise<void> => {
   const response: SupplierResponseDTO[] = await Supplier.findAll();
 
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "Suppliers fetched successfuly",
-      data: response,
-    });
+  res.status(200).json({
+    success: true,
+    message: "Suppliers fetched successfuly",
+    data: response,
+  });
 };
 
 // Get Supplier
@@ -125,13 +119,11 @@ export const getSupplier = async (
     phone: supplier.phone,
     address: supplier.address,
   };
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "Supplier fetched successfuly",
-      data: response,
-    });
+  res.status(200).json({
+    success: true,
+    message: "Supplier fetched successfuly",
+    data: response,
+  });
 };
 
 // Delete Supplier
@@ -149,6 +141,6 @@ export const deleteSupplier = async (
   }
   await supplier.destroy();
   res
-    .status(200)
-    .json({ success: true, message: "Supplier fetched successfuly" });
+    .status(201)
+    .json({ success: true, message: "Supplier deleted successfuly" });
 };

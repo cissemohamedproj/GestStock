@@ -7,7 +7,9 @@ import userRoutes from "./routes/user.route.js";
 import categoryRoutes from "./routes/category.route.js";
 import productRoutes from "./routes/product.route.js";
 import supplierRoutes from "./routes/supplier.route.js";
+import supplyingRoute from "./routes/supplying.route.js";
 
+// Global Error middleware
 import { errorMiddleware } from "./middlewares/error.midleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found-midleware.js";
 
@@ -41,6 +43,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/suppliers", supplierRoutes);
+app.use("/api/supplyings", supplyingRoute);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
