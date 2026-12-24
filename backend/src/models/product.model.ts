@@ -6,7 +6,7 @@ import { toLowerCase } from "../shared/format.text.js";
 class Product extends Model<ProductAttributes> {
   declare id: number;
   declare name: string;
-  declare price: DoubleRange;
+  declare price: number;
   declare stock: number;
   declare description?: string;
   declare image?: string;
@@ -35,7 +35,7 @@ Product.init(
       },
     },
     price: {
-      type: DataTypes.DOUBLE,
+      type: DataTypes.DECIMAL(12, 2),
       allowNull: false,
       validate: {
         min: {

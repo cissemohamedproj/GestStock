@@ -1,41 +1,31 @@
-
-export interface SupplyAttributes{
-    id?: number,
-    productId: number,
-    product: string,
-    supplierId: number,
-    supplier: string,
-    qunatity: number,
-    selPrice: number
+export interface SupplyAttributes {
+  id?: number;
+  productId: number;
+  supplierId: number;
+  quantity: number;
+  sellPrice: number;
 }
 
-
-
-export interface SupplyCreationDTO{
-    productId: number,
-    product: string,
-    supplierId: number,
-    supplier: string,
-    qunatity: number,
-    selPrice: number
+export interface SupplyCreationDTO {
+  productId: number;
+  supplierId: number;
+  quantity: number;
+  sellPrice: number;
 }
 
-export interface SupplyUpdateDTO{
-    productId: number,
-    product: string,
-    supplierId: number,
-    supplier: string,
-    qunatity: number,
-    selPrice: number
+export interface SupplyUpdateDTO {
+  productId: number;
+  supplierId: number;
+  quantity: number;
+  sellPrice: number;
 }
 
-
-export interface SupplyResponseDTO{
-    id: number,
-    productId: number,
-    product: string,
-    supplierId: number,
-    supplier: string,
-    qunatity: number,
-    selPrice: number
+export interface SupplyResponseDTO {
+  id: number;
+  productId: number;
+  productName: string;
+  supplierId: number;
+  supplierName: string;
+  quantity: number;
+  sellPrice: number;
 }

@@ -2,7 +2,7 @@ export interface ProductAttributes {
   id?: number;
   name: string;
   stock: number;
-  price: DoubleRange;
+  price: number;
   description?: string;
   image?: string;
   categoryId: number;
@@ -11,7 +11,7 @@ export interface ProductAttributes {
 export interface ProductCreationDTO {
   name: string;
   stock: number;
-  price: DoubleRange;
+  price: number;
   description?: string;
   image?: string;
   categoryId: number;
@@ -20,7 +20,7 @@ export interface ProductCreationDTO {
 export interface ProductUpdateDTO {
   name: string;
   stock: number;
-  price: DoubleRange;
+  price: number;
   description?: string;
   image?: string;
   categoryId: number;
@@ -30,7 +30,7 @@ export interface ProductResponseDTO {
   id: number;
   name: string;
   stock: number;
-  price: DoubleRange;
+  price: number;
   description?: string;
   image?: string;
   categoryId: number;
