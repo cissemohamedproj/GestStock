@@ -1,14 +1,12 @@
-
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 
-
 import authRoutes from "./routes/auth.route.js";
 import userRoutes from "./routes/user.route.js";
-import categoryRoutes from "./routes/category.route.js"
-import productRoutes from "./routes/product.route.js"
-
+import categoryRoutes from "./routes/category.route.js";
+import productRoutes from "./routes/product.route.js";
+import supplierRoutes from "./routes/supplier.route.js";
 
 import { errorMiddleware } from "./middlewares/error.midleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found-midleware.js";
@@ -36,20 +34,15 @@ app.get("/health", (_req: Request, res: Response) => {
   });
 });
 
-
-
 // Routes
 
-app.use("/api/auth", authRoutes )
-app.use("/api/users", userRoutes)
-app.use("/api/categories", categoryRoutes)
-app.use("/api/products", productRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/suppliers", supplierRoutes);
 
-
-
-app.use(notFoundMiddleware)
-app.use(errorMiddleware)
-
-
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
