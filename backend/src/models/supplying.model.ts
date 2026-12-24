@@ -36,7 +36,6 @@ Supplying.init(
         key: "id",
       },
     },
-   
 
     supplierId: {
       type: DataTypes.INTEGER,
@@ -55,7 +54,6 @@ Supplying.init(
         key: "id",
       },
     },
-   
 
     quantity: {
       type: DataTypes.INTEGER,
@@ -63,7 +61,7 @@ Supplying.init(
       validate: {
         min: {
           args: [0],
-          msg: "Quantity can't be negative value.",
+          msg: "Quantity cannot be negative value.",
         },
         max: {
           args: [100000],
@@ -72,7 +70,7 @@ Supplying.init(
       },
     },
     sellPrice: {
-      type: DataTypes.DECIMAL(12,2),
+      type: DataTypes.DECIMAL(12, 2),
       allowNull: false,
       validate: {
         min: {
