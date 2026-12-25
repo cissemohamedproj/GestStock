@@ -63,10 +63,7 @@ Supplying.init(
           args: [0],
           msg: "Quantity cannot be negative value.",
         },
-        max: {
-          args: [100000],
-          msg: "Quantity maximum is 100 000",
-        },
+      
       },
     },
     sellPrice: {

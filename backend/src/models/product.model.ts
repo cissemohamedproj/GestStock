@@ -40,7 +40,7 @@ Product.init(
       validate: {
         min: {
           args: [0],
-          msg: "Price can't be negative value.",
+          msg: "Price cannot be negative value.",
         },
         max: {
           args: [100000],
