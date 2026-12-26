@@ -1,5 +1,5 @@
 export interface OrderItemsAttributes {
-  id: number;
+  id?: number;
   customerPrice: number;
   quantity: number;
   productId: number;
@@ -9,7 +9,7 @@ export interface OrderItemsCreationDTO {
   customerPrice: number;
   quantity: number;
   productId: number;
-  orderId: number
+  orderId: number;
 }
 export interface OrderItemsUpdateDTO {
   customerPrice: number;

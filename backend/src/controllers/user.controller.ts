@@ -2,19 +2,16 @@ import {  Request, Response } from "express";
 import { UserResponseDTO } from "../types/user.type.js";
 import User from "../models/user.model.js";
 import { AppError } from "../services/error.service.js";
+import { loggedUser } from "../shared/logged-user.js";
 
 export const getProfile = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
     
-  const authenticatedUser = req.headers.authorization ? res.locals.user : null;
+ const connectedUser = loggedUser(req,res);
 
-  if (!authenticatedUser) {
-    throw new AppError("User not authenticated", 401);
-  }
-
-  const user = await User.findByPk(authenticatedUser.id, {
+  const user = await User.findByPk(connectedUser.id, {
     attributes: { exclude: ["password"] },
   });
 
