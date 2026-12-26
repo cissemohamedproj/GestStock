@@ -79,7 +79,7 @@ OrderItem.belongsTo(Order, {
 // A Product can be buy many times
 Product.hasMany(OrderItem, {
   foreignKey: "productId",
-  as: "orderItems",
+  as: "items",
 });
 
 OrderItem.belongsTo(Product, {

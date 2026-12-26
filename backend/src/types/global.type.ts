@@ -1,5 +1,3 @@
-
-
 // API Response
 export interface ApiResponse<T, U = undefined> {
   success: boolean;
@@ -12,14 +10,15 @@ export interface ApiResponse<T, U = undefined> {
 // Jwt payload
 
 export interface JwtPayload {
-    id: number;
-    email: string;
-    role: "user" | "admin";
+  id: number;
+  email: string;
+  role: "user" | "admin";
 }
 
-
-// export interface AuthRequest extends Request {
-//   user?: {
-//     id: number;
-//   };
-// }
+declare global {
+  namespace Express {
+    interface Locals {
+      user?: JwtPayload;
+    }
+  }
+}

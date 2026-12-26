@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database.js";
-import { OrderItemsAttributes } from "../types/order-item.typs.js";
+import { OrderItemsAttributes } from "../types/order-item.type.js";
 
 class OrderItem extends Model<OrderItemsAttributes> {
   declare id: number;
@@ -37,6 +37,12 @@ OrderItem.init(
           args: [0],
           msg: "Customer Price cannot be negative value.",
         },
+        notEmpty: {
+          msg: "Customer Price is required.",
+        },
+        notNull: {
+          msg: "Customer Price is required.",
+        },
       },
     },
     productId: {
@@ -72,7 +78,7 @@ OrderItem.init(
       },
     },
   },
-  { sequelize, tableName: "cartItems", timestamps: true },
+  { sequelize, tableName: "order_items", timestamps: true },
 );
 
 export default OrderItem;
