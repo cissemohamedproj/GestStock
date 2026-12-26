@@ -4,6 +4,8 @@ import {
   createOrder,
   getOrder,
   getOrders,
+  removeOrder,
+  updateOrder,
 } from "../controllers/order.controller.js";
 
 const router = Router();
@@ -14,7 +16,13 @@ router.post("/", authenticateUser, createOrder);
 // Get Orders
 router.get("/", authenticateUser, getOrders);
 
+// Update Order
+router.put("/:id", authenticateUser, updateOrder);
+
 // Get Order
 router.get("/:id", authenticateUser, getOrder);
+
+// Delete Order
+router.delete("/:id", authenticateUser, removeOrder);
 
 export default router;
