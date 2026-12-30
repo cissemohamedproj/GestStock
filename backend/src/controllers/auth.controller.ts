@@ -45,13 +45,12 @@ export const registerUser = async (
     email: user.email,
   };
 
-  res
-    .status(201)
-    .json({success: true, message: "User created successfully", data: userResponse });
+  res.status(201).json({
+    success: true,
+    message: "User created successfully",
+    data: userResponse,
+  });
 };
-
-
-
 
 // User Login
 
@@ -86,35 +85,28 @@ export const userLogin = async (
     password: user.password,
   };
 
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "User logged in successfully",
-      data: userResponse,
-      accessToken: token,
-    });
+  res.status(200).json({
+    success: true,
+    message: "User logged successfully",
+    data: userResponse,
+    accessToken: token,
+  });
 };
-
-
-
 
 // Logout
 export const logoutUser = async (req: Request, res: Response) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    throw new AppError( "Authentication token missing", 401);
+    throw new AppError("Authentication token missing", 401);
   }
 
   const token: string = authHeader.split(" ")[1];
-  
-  
-  
+
   const decoded = jwt.decode(token) as jwt.JwtPayload | null;
 
   if (!decoded || !decoded.exp) {
-    throw new AppError( "Invalid token");
+    throw new AppError("Invalid token");
   }
 
   const expiresAt = new Date(decoded.exp * 1000);
@@ -124,12 +116,8 @@ export const logoutUser = async (req: Request, res: Response) => {
     expiresAt,
   });
 
-
   res.status(200).json({
     success: true,
     message: "Logout successful",
   });
 };
-
-
-

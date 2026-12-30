@@ -63,7 +63,7 @@ export const createSupplying = async (
       supplierName: supp.name,
     };
 
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Supplying created successfuly",
       data: response,
@@ -252,7 +252,7 @@ export const deleteSupplying = async (
     // Delete Supplying
     await findSupplying.destroy({ transaction: t });
 
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Supplying created successfuly",
     });

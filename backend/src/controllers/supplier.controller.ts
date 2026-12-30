@@ -34,7 +34,7 @@ export const createSupplier = async (
     address: createdSup.address,
   };
 
-  res.status(200).json({
+  res.status(201).json({
     success: true,
     message: "Supplier created successfuly",
     data: response,

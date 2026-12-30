@@ -33,6 +33,13 @@ const sequelize = new Sequelize(
 
 export const connectDatabase = async (): Promise<void> => {
   try {
+    if (process.env.NODE_ENV === "test") {
+      if (!process.env.DB_NAME?.endsWith("_test_db")) {
+        throw new Error(
+          "Unsafe test database configuration. Expected a database ending with _test_db.",
+        );
+      }
+    }
     await sequelize.authenticate();
     console.log("PostgreSQL connected successfully!");
 

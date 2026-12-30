@@ -39,7 +39,7 @@ export const createProduct = async (
     categoryId: createdProd.categoryId,
   };
 
-  res.status(200).json({
+  res.status(201).json({
     success: true,
     message: "Product created successfuly",
     data: response,
@@ -143,12 +143,11 @@ export const deleteProduct = async (
     throw new AppError("Product not found", 404);
   }
 
-
   // ------------------------------------
   // ---------------ALERTE don't forget to verify later if produt is associate in a data before de delete---------------------
   // ------------------------------------
 
-  await product.destroy()
+  await product.destroy();
 
   res.status(201).json({
     success: true,

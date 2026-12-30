@@ -3,7 +3,6 @@
 # and store images in a local directory for easy access and management
 # we will use the official PostgreSQL and pgAdmin images from Docker Hub and sequelize them in a docker-compose.yml file.
 
-
 services:
   postgres:
     image: postgres:17
