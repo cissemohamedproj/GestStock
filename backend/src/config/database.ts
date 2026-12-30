@@ -1,8 +1,16 @@
-
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
 
-dotenv.config();
+const envFile =
+  process.env.NODE_ENV === "test"
+    ? ".env.test"
+    : process.env.NODE_ENV === "production"
+      ? ".env.production"
+      : ".env";
+
+dotenv.config({
+  path: envFile,
+});
 
 const sequelize = new Sequelize(
   process.env.DB_NAME!,
@@ -20,7 +28,7 @@ const sequelize = new Sequelize(
       acquire: 30000,
       idle: 10000,
     },
-  }
+  },
 );
 
 export const connectDatabase = async (): Promise<void> => {
