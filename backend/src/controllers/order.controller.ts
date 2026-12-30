@@ -125,7 +125,7 @@ export const createOrder = async (
       throw new AppError("Order not found", 404);
     }
     // End Foreach
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Order created successfuly",
       data: response,
@@ -408,7 +408,7 @@ export const removeOrder = async (
     await order.destroy({ transaction: t });
 
     // End Foreach
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Order and OrderItems are deleted successfuly",
     });

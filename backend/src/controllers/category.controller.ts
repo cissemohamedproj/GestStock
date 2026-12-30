@@ -32,9 +32,9 @@ export const createCategory = async (
     image: category.image || "",
   };
 
-  res.status(200).json({
+  res.status(201).json({
     success: true,
-    message: "Category created succefuly",
+    message: "Category created successfuly",
     data: response,
   });
 };
